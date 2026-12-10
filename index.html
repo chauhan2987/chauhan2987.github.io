@@ -20,8 +20,9 @@ layout: default
         <p class="lede" style="margin-top:1rem">{{ p.hero.lede_html }}</p>
         <div class="hero-actions" style="margin-top:1.75rem">
           <a class="btn" href="#publications">View publications</a>
-          <a class="btn btn-ghost" href="#contact">Start a collaboration</a>
-          <a class="btn btn-ghost" href="{{ p.cv_file | relative_url }}">Download CV</a>
+          <a class="btn btn-ghost" href="#vision">Research vision</a>
+          {% assign cv_found = site.static_files | where: "path", p.cv_file | first %}
+          {% if cv_found %}<a class="btn btn-ghost" href="{{ p.cv_file | relative_url }}">Download CV</a>{% endif %}
         </div>
       </div>
       <div class="portrait-wrap" aria-hidden="true">
@@ -42,12 +43,16 @@ layout: default
 {% assign total_citations = 0 %}
 {% assign i10_index = 0 %}
 {% assign first_author_count = 0 %}
+{% assign article_count = 0 %}
 {% for pub in pubs %}
   {% assign c = pub.citations | default: 0 %}
   {% assign total_citations = total_citations | plus: c %}
   {% if c >= 10 %}{% assign i10_index = i10_index | plus: 1 %}{% endif %}
-  {% assign first_author = pub.authors | first %}
-  {% if first_author contains "Chauhan" %}{% assign first_author_count = first_author_count | plus: 1 %}{% endif %}
+  {% if pub.type == "journal" or pub.type == "preprint" %}
+    {% assign article_count = article_count | plus: 1 %}
+    {% assign first_author = pub.authors | first %}
+    {% if first_author contains "Chauhan" %}{% assign first_author_count = first_author_count | plus: 1 %}{% endif %}
+  {% endif %}
 {% endfor %}
 {% for pub in sorted_by_cites %}
   {% assign c = pub.citations | default: 0 %}
@@ -83,9 +88,11 @@ layout: default
         {% include sections/about.html p=p %}
 
         {% when 'metrics' %}
-          {% include sections/metrics.html p=p pub_count=pubs.size total_citations=total_citations h_index=h_index i10_index=i10_index first_author_count=first_author_count years_active=years_active %}
+          {% include sections/metrics.html p=p pub_count=article_count total_citations=total_citations h_index=h_index i10_index=i10_index first_author_count=first_author_count years_active=years_active %}
         {% when 'research' %}
           {% include sections/research.html p=p %}
+        {% when 'vision' %}
+          {% include sections/vision.html p=p %}
         {% when 'publications' %}
           {% include sections/publications.html p=p pubs_sorted=pubs_sorted years=pub_years features=s.features %}
         {% when 'software' %}

@@ -167,6 +167,11 @@ def convert():
             record["pmid"] = str(entry["pmid"])
         if entry.get("pmcid"):
             record["pmcid"] = entry["pmcid"]
+        if entry.get("url"):
+            record["url"] = entry["url"]
+        if entry.get("note"):
+            # Short status shown next to the venue, e.g. "In revision at STAR Protocols"
+            record["note"] = entry["note"].strip("{}")
         # Always include citations explicitly (even 0) — the Liquid sort
         # used for Research Impact metrics errors if some entries have
         # this field and others don't.

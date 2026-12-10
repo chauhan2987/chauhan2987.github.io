@@ -66,8 +66,13 @@ sections:
     nav_hidden: true   # exclude from nav menu but still show on page
   - id: research
     label: "Research"
-    heading: "Research"
+    heading: "Current research"
     dot: g
+    enabled: true
+  - id: vision
+    label: "Vision"
+    heading: "Research vision"
+    dot: t
     enabled: true
   - id: publications
     label: "Publications"
@@ -93,7 +98,7 @@ sections:
     label: "Beyond the research"
     heading: "Beyond the research"
     dot: a
-    enabled: true
+    enabled: false   # turn on only after adding real content in profile.yml
   - id: contact
     label: "Contact"
     heading: "Contact"

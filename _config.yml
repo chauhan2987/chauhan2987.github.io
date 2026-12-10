@@ -1,12 +1,31 @@
 title: Pankaj Kumar Chauhan, PhD
+tagline: Computational Cancer Genomics
 description: >-
-  Postdoctoral fellow in computational biology and bioinformatics,
-  Genitourinary Medical Oncology — Research, UT MD Anderson Cancer Center.
-  Germline cancer risk variants, RNA-seq, body composition outcomes, and
-  structural bioinformatics.
+  Pankaj Kumar Chauhan, PhD, is a computational biologist at MD Anderson
+  Cancer Center studying germline and tumor genomics of rare kidney cancers,
+  cancer outcomes and cardio-oncology.
 url: "https://chauhan2987.github.io"                 # e.g. "https://yourusername.github.io" (no trailing slash)
 baseurl: ""              # e.g. "/reponame" if NOT using a username.github.io repo
 image: /assets/images/og-image.png
+lang: en_US
+author:
+  name: Pankaj Kumar Chauhan
+
+# Read by jekyll-seo-tag to link this site to your other profiles.
+social:
+  name: Pankaj Kumar Chauhan
+  links:
+    - https://scholar.google.com/citations?user=kDD-Jz4AAAAJ
+    - https://www.linkedin.com/in/chauhan2987
+    - https://github.com/chauhan2987
+    - https://www.researchgate.net/profile/Pankaj_Chauhan14
+
+# After you add the site in Google Search Console (choose the "HTML tag"
+# method), paste ONLY the content="..." value here, then push.
+# Bing Webmaster Tools works the same way.
+# webmaster_verifications:
+#   google: "paste-google-code-here"
+#   bing: "paste-bing-code-here"
 
 # ---- Theme / plugins -------------------------------------------------
 # No external theme: this site uses its own _layouts/_includes so the

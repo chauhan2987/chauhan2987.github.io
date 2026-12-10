@@ -2,11 +2,10 @@
 {% assign pubs_sorted = include.pubs_sorted %}
 {% assign years = include.years %}
 {% assign feat = include.features %}
+{% assign scholar2 = p.links | where: 'key','scholar' | first %}
 <p style="margin-bottom:1.25rem;color:var(--ink2)">
-  From <code>_data/publications.yml</code>. Citation counts via
-  {% assign scholar2 = p.links | where: 'key','scholar' | first %}
-  <a href="{{ scholar2.url }}">Google Scholar</a> — edit the <code>citations</code>
-  field in that file to keep them current.
+  Journal articles, preprints and conference abstracts. My name is in bold.
+  Citation counts are from <a href="{{ scholar2.url }}">Google Scholar</a>.
 </p>
 
 {% assign pub_types = pubs_sorted | map: 'type' | uniq | sort %}
@@ -35,7 +34,7 @@
   {% assign search_blob = pub.title | append: " " | append: pub.authors | join: ', ' | append: " " | append: venue | downcase %}
   <li class="pub" data-year="{{ pub.year }}" data-type="{{ pub.type }}" data-search="{{ search_blob | escape }}">
     <p class="pub-title">
-      <a href="{% if pub.doi %}https://doi.org/{{ pub.doi }}{% elsif pub.pmid %}https://pubmed.ncbi.nlm.nih.gov/{{ pub.pmid }}/{% else %}#{% endif %}">{{ pub.title }}</a>
+      <a href="{% if pub.doi %}https://doi.org/{{ pub.doi }}{% elsif pub.pmid %}https://pubmed.ncbi.nlm.nih.gov/{{ pub.pmid }}/{% elsif pub.pmcid %}https://pmc.ncbi.nlm.nih.gov/articles/{{ pub.pmcid }}/{% elsif pub.url %}{{ pub.url }}{% else %}#{% endif %}">{{ pub.title }}</a>
     </p>
     <p class="pub-authors">
       {% assign n = pub.authors | size %}
@@ -51,12 +50,13 @@
       {% endif %}
     </p>
     <p class="pub-meta">
-      {{ venue }} · {{ pub.year }}{% if pub.pmid %} · PMID {{ pub.pmid }}{% endif %}
+      {{ venue }} · {{ pub.year }}{% if pub.note %} · <em>{{ pub.note }}</em>{% endif %}{% if pub.pmid %} · PMID {{ pub.pmid }}{% endif %}
       {% if pub.citations and pub.citations > 0 %} · <span class="pub-cites">{{ pub.citations }} citation{% if pub.citations != 1 %}s{% endif %}</span>{% endif %}
     </p>
     <div class="pub-actions">
       {% if pub.doi %}<a href="https://doi.org/{{ pub.doi }}">DOI</a>{% endif %}
       {% if pub.pmid %}<a href="https://pubmed.ncbi.nlm.nih.gov/{{ pub.pmid }}/">PubMed</a>{% endif %}
+      {% if pub.pmcid %}<a href="https://pmc.ncbi.nlm.nih.gov/articles/{{ pub.pmcid }}/">Free full text</a>{% endif %}
       {% if feat.bibtex_export %}<button class="bibtex-btn" onclick="toggleBibtex(this)">BibTeX</button>{% endif %}
     </div>
     {% if feat.bibtex_export %}

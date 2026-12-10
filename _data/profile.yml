@@ -1,9 +1,9 @@
 # =============================================================
 # Edit this file to update almost everything on the site except
-# the publications list (that's in _data/publications.yml).
+# the publications list (that's in _data/publications.bib).
 #
-# This is plain YAML — indentation matters, but there's no special
-# syntax to learn beyond "key: value" and "- item" for lists.
+# Plain YAML: "key: value" pairs and "- item" lists. Indentation
+# matters.
 # =============================================================
 
 name: "Pankaj Kumar Chauhan, PhD"
@@ -11,12 +11,22 @@ title: "Postdoctoral Fellow, Genitourinary Medical Oncology — Research"
 affiliation: "The University of Texas MD Anderson Cancer Center"
 research_start_year: 2014
 portrait_initials: "PC"
-cv_file: "/cv.pdf"   # drop your real CV PDF at the project root as cv.pdf
+cv_file: "/cv.pdf"   # add your CV as cv.pdf at the project root; the Download CV button appears automatically
+
+# ---- Structured data for search engines (schema.org Person) ----------
+schema:
+  given_name: "Pankaj Kumar"
+  family_name: "Chauhan"
+  alternate_names: ["Pankaj Chauhan", "P. K. Chauhan", "Pankaj K. Chauhan"]
+  description: "Computational biologist working on germline and tumor genomics of rare kidney cancers, cancer outcomes research and cardio-oncology."
+  works_for_url: "https://www.mdanderson.org"
+  alumni_of:
+    - "Tata Institute of Fundamental Research"
+    - "National Centre for Biological Sciences"
+    - "University of Hyderabad"
 
 # ---- Links -------------------------------------------------------
-# Leave url blank ("") to hide a link everywhere automatically — nothing
-# else needs to change. show_in_contact / show_in_footer / show_in_sidebar
-# control where each link appears.
+# Leave url blank ("") to hide a link everywhere.
 links:
   - key: email
     label: Email
@@ -27,7 +37,7 @@ links:
     show_in_sidebar: false
   - key: orcid
     label: ORCID
-    url: ""
+    url: ""          # add your ORCID URL, e.g. https://orcid.org/0000-0000-0000-0000
     display: ""
     show_in_contact: true
     show_in_footer: true
@@ -35,7 +45,7 @@ links:
   - key: scholar
     label: Google Scholar
     url: "https://scholar.google.com/citations?user=kDD-Jz4AAAAJ"
-    display: "Scholar profile"
+    display: "Google Scholar profile"
     show_in_contact: true
     show_in_footer: true
     show_in_sidebar: true
@@ -62,276 +72,273 @@ links:
     show_in_sidebar: true
   - key: pubmed
     label: PubMed
-    url: "https://pubmed.ncbi.nlm.nih.gov/?term=Chauhan+P+K"
-    display: "Publications"
-    show_in_contact: true
+    url: "https://pubmed.ncbi.nlm.nih.gov/?term=Chauhan+PK%5BAuthor%5D"
+    display: "Publications on PubMed"
+    show_in_contact: false
     show_in_footer: false
     show_in_sidebar: true
 
-# ---- Nav -----------------------------------------------------------
-# Nav links are now generated automatically from _data/settings.yml's
-# `sections` list (reorder/rename/hide sections there — it drives both
-# the nav menu and the page itself, so they can never drift out of sync).
-
 # ---- Hero ------------------------------------------------------------
 hero:
-  eyebrow: "Bioinformatics · Cancer Genomics · Genitourinary Oncology"
-  headline_html: "Finding the genomic signal<br>behind kidney and prostate <em>cancer outcomes.</em>"
+  eyebrow: "Computational cancer genomics · Cardio-oncology"
+  headline_html: "Why do patients with the same cancer<br>have such <em>different outcomes?</em>"
   lede_html: >
-    Pankaj Kumar Chauhan, PhD is a postdoctoral fellow in Genitourinary
-    Medical Oncology — Research at UT MD Anderson Cancer Center, building
-    bioinformatics pipelines for germline risk-variant discovery, RNA-seq
-    analysis, and body-composition outcomes research in renal medullary
-    carcinoma, kidney cancer, and prostate cancer.
+    I'm a computational biologist at MD Anderson Cancer Center. I look for
+    answers in two places: the germline and tumor genomes of patients with
+    rare kidney cancers, and clinical data such as body composition and
+    cardiovascular health that shape how people respond to treatment.
 
 # ---- About -----------------------------------------------------------
 about:
   paragraphs_html:
     - >
-      I am a postdoctoral fellow in <strong>Genitourinary Medical Oncology
-      — Research</strong> at The University of Texas MD Anderson Cancer
-      Center, working on the genomics and bioinformatics of kidney and
-      prostate cancer. My current work spans the identification of
-      <strong>germline risk variants</strong> in renal medullary carcinoma
-      and other kidney cancers, RNA-seq analysis of preclinical
-      drug-response models, and the influence of <strong>body
-      composition</strong> on outcomes in immunotherapy and hormone-therapy
-      cohorts.
+      I'm a postdoctoral fellow in Genitourinary Medical Oncology at The
+      University of Texas MD Anderson Cancer Center, where I work with
+      Dr. Pavlos Msaouel and Dr. Andrew Hahn. Much of my work is on
+      <strong>renal medullary carcinoma</strong>, a rare and aggressive
+      kidney cancer. I analyze germline and tumor exomes to look for
+      inherited risk, and I built <strong>PAPIO</strong>, a Nextflow
+      pipeline that runs germline, somatic and RNA-fusion analysis together
+      in one reproducible workflow.
     - >
-      I trained as a computational/structural biologist — my PhD at the
-      Tata Institute of Fundamental Research used molecular dynamics,
-      network analysis, and transcriptome data to study LIM-domain protein
-      structure and cardiomyopathy genetics, and I previously worked in
-      plant systems biology and radiation-stress proteomics.
+      I also work on the clinical side of the data: how body composition
+      and cardiovascular risk relate to outcomes for patients receiving
+      immunotherapy or hormone therapy for kidney and prostate cancer. This
+      work has contributed to papers in <em>Nature Communications</em>,
+      <em>Clinical Cancer Research</em> and the <em>Journal for
+      ImmunoTherapy of Cancer</em>.
     - >
-      I care about <em>reproducible</em> pipelines, <em>careful</em>
-      statistical practice, and translating genomic findings into
-      something a clinical collaborator can actually use.
+      I trained in structural and systems biology. For my PhD at the Tata
+      Institute of Fundamental Research (NCBS, Bengaluru), I used network
+      analysis, transcriptomics and molecular dynamics to study how
+      mutations in cardiomyopathy genes such as <em>CSRP3</em> lead to
+      disease. I still work the same way: understand the molecule first,
+      then ask what it means for the patient.
+    - >
+      I care about analyses that other people can rerun and trust, and about
+      results that a clinician can actually use.
   keywords:
-    - Bioinformatics
-    - Computational Biology
-    - Computational Oncology
-    - Cancer Genomics
-    - Genitourinary Oncology
-    - Renal Medullary Carcinoma
-    - Kidney Cancer
-    - Prostate Cancer
-    - Germline Variant Analysis
-    - Whole Exome Sequencing
-    - Whole Genome Sequencing
-    - RNA Sequencing
-    - Body Composition Analysis
-    - Precision Medicine
-    - Precision Oncology
-    - Network Biology
-    - Structural Bioinformatics
-    - Molecular Dynamics
-    - Protein Structure
-    - Cardiomyopathy Genetics
-    - Systems Biology
-    - Translational Research
-    - Clinical Genomics
-    - Cancer Biomarkers
-    - Reproducible Genomics
-    - Biomedical Data Science
-    - Data Science
-    - Genomic Medicine
-    - Research Software Engineering
-    - High Performance Computing
+    - Cancer genomics
+    - Germline variant analysis
+    - Whole exome sequencing
+    - RNA-seq and gene fusions
+    - Renal medullary carcinoma
+    - Kidney cancer
+    - Prostate cancer
+    - Cardio-oncology
+    - Body composition and outcomes
+    - Survival analysis
+    - Machine learning in oncology
+    - Reproducible pipelines (Nextflow)
+    - Network biology
+    - Structural bioinformatics
+    - Molecular dynamics
   position:
     - Postdoctoral Fellow
     - Genitourinary Medical Oncology — Research
-    - UT MD Anderson Cancer Center
+    - UT MD Anderson Cancer Center, Houston
   education:
     - "PhD, Bioinformatics/Biological Sciences — Tata Institute of Fundamental Research (2022)"
     - "Integrated MSc, Systems Biology — University of Hyderabad (2015, First Class with Distinction)"
+    - "CSIR-UGC NET with Junior Research Fellowship (2018)"
   skills:
-    - "RNA-seq & WES pipelines"
-    - "Germline variant calling/annotation"
-    - "Linux & bash scripting"
-    - "R · Python"
-    - "Molecular dynamics / structural modelling"
+    - "Germline and somatic variant calling (WES/WGS)"
+    - "RNA-seq, gene fusions, gene-set scoring"
+    - "Nextflow DSL2, Linux, HPC"
+    - "Survival analysis and clinical modelling in R"
+    - "Python, network analysis, molecular dynamics"
+
+# ---- Research vision (for the Research vision section) ----------------
+vision:
+  intro_html: >
+    My next step is to start an independent research group in India. I want
+    it to work on three connected questions.
+  themes:
+    - title: "Inherited risk in rare and aggressive cancers"
+      description: "Rare cancers are rarely studied in Indian patients. I plan to use germline and tumor sequencing to find the inherited variants and tumor changes that drive cancers like renal medullary carcinoma, and to build the patient cohorts needed to study them properly."
+    - title: "The patient behind the tumor"
+      description: "Body composition, metabolic health and the heart all affect how well people tolerate and respond to cancer treatment. I want to combine clinical, imaging-derived and molecular data to predict response and cardiotoxicity, an area often called computational cardio-oncology."
+    - title: "Open tools for clinical genomics"
+      description: "Good genomic analysis should not need a large bioinformatics team. I will keep building open, reproducible pipelines like PAPIO that hospital and university labs can install and run with little support."
+  teaching_html: >
+    I'd enjoy teaching courses in bioinformatics, NGS data analysis,
+    programming and statistics for biologists, and cancer genomics. I'd also
+    like to develop a course on machine learning for clinical genomics.
 
 # ---- Research impact note ---------------------------------------------
 metrics_note: >
-  Citation, h-index, and i10-index figures are computed from the
-  "citations" field on each entry in _data/publications.yml — update that
-  file and these numbers update themselves on the next build.
+  Citation counts are from Google Scholar and are updated periodically.
 
 # ---- Research projects & timeline --------------------------------------
 research_projects:
   - date_range: "Dec 2024 – present"
-    tags: ["Translational"]
-    title: "Germline risk variants in kidney cancer"
-    description: "Analysis and pipeline development to identify germline risk variants in renal medullary carcinoma–unclassified (RCCU-MP) and other kidney cancers, with Dr. Pavlos Msaouel."
+    tags: ["Germline genomics"]
+    title: "Inherited risk in renal medullary carcinoma"
+    description: "Germline whole-exome analysis of renal medullary carcinoma and RCC-unclassified with medullary phenotype, with Dr. Pavlos Msaouel. Our AACR 2026 poster points to homologous recombination repair genes as candidate risk factors."
+  - date_range: "Dec 2024 – present"
+    tags: ["Software"]
+    title: "PAPIO: one pipeline for tumor exomes"
+    description: "A Nextflow DSL2 workflow that brings germline, somatic and RNA-fusion analysis of tumor exomes into a single reproducible run. Protocol paper in revision at STAR Protocols."
   - date_range: "Jul 2025 – present"
-    tags: ["Translational"]
-    title: "Body composition in the C-COLA cohort"
-    description: "Body composition analysis of the C-COLA cohort, with Dr. Andrew Hahn."
-  - date_range: "Jul 2024 – Sep 2025"
-    tags: ["Translational"]
-    title: "Cardiovascular risk in prostate cancer"
-    description: "Analysis of cardiovascular risk in localized high-risk/locally advanced prostate cancer (LHRPCa), with Dr. Andrew Hahn."
+    tags: ["Outcomes research"]
+    title: "Body composition and outcomes in advanced prostate cancer"
+    description: "Body composition analysis of the C-COLA cohort and survival modelling of treatment outcomes, with Dr. Andrew Hahn."
   - date_range: "Sep 2024 – Apr 2025"
-    tags: ["Deployment"]
-    title: "Body composition & response to immunotherapy"
-    description: "Body composition and response to nivolumab/ipilimumab in metastatic clear cell renal cell carcinoma (mccRCC)."
+    tags: ["Outcomes research"]
+    title: "Body composition and response to immunotherapy"
+    description: "How body composition relates to the benefit of nivolumab plus ipilimumab in metastatic clear cell renal cell carcinoma (J Immunother Cancer 2026)."
+  - date_range: "Jul 2024 – Sep 2025"
+    tags: ["Cardio-oncology"]
+    title: "Cardiovascular risk during hormone therapy"
+    description: "Evaluating clinical tools for monitoring cardiovascular risk in men with prostate cancer receiving hormone therapy (JCO Oncol Pract 2025)."
   - date_range: "Dec 2023 – Jan 2025"
-    tags: ["Methods", "Infrastructure"]
-    title: "Preclinical RMC/FH-deficient RCC therapeutics"
-    description: "RNA-seq analysis and pipeline development for a study of differential efficacy of bevacizumab and erlotinib in preclinical models of renal medullary carcinoma and fumarate-hydratase-deficient RCC."
+    tags: ["Transcriptomics"]
+    title: "Drug response in preclinical kidney cancer models"
+    description: "RNA-seq analysis of bevacizumab and erlotinib response in models of renal medullary carcinoma and FH-deficient RCC (Mol Cancer Ther 2025)."
 
 research_timeline:
   - when: "Nov 2023 – present"
     strong: "Postdoctoral Fellow"
-    rest: "Genitourinary Medical Oncology – Research, Cancer Medicine, UT MD Anderson Cancer Center."
+    rest: "Genitourinary Medical Oncology — Research, UT MD Anderson Cancer Center, Houston."
   - when: "Sep 2024 – Aug 2025"
     strong: "IDSO Fellow, Data Science"
     rest: "Institute for Data Science in Oncology, UT MD Anderson Cancer Center."
   - when: "Oct 2022 – Sep 2023"
     strong: "Research Associate, Bioinformatics"
-    rest: "Institute of Bioinformatics and Applied Biotechnology, Bengaluru, India."
+    rest: "Institute of Bioinformatics and Applied Biotechnology, Bengaluru."
   - when: "2017 – Jul 2022"
     strong: "PhD, Bioinformatics/Biological Sciences"
-    rest: "Tata Institute of Fundamental Research, Mumbai, India."
+    rest: "Tata Institute of Fundamental Research (NCBS), Bengaluru."
   - when: "Aug 2015 – Jul 2016"
-    strong: "Research Assistant, Computational/Systems Biology"
-    rest: "Jawaharlal Nehru University, New Delhi, India."
+    strong: "Research Assistant, Computational and Systems Biology"
+    rest: "Jawaharlal Nehru University, New Delhi."
 
 # ---- Software ----------------------------------------------------------
 software:
-  intro_html: 'Code accompanying published analyses, on <a href="https://github.com/chauhan7892">GitHub</a>.'
+  intro_html: 'The code behind my published work. Most of it is on <a href="https://github.com/chauhan2987">GitHub</a>.'
   repos:
+    - meta: "Nextflow DSL2"
+      name: "PAPIO"
+      description: "Integrated germline, somatic and RNA-fusion analysis of tumor exomes in one reproducible workflow. Protocol paper in revision at STAR Protocols."
+      url: "https://dx.doi.org/10.2139/ssrn.7674572"
+      link_label: "Read the preprint →"
     - meta: "Python"
       name: "Saturation_Mutagenesis"
-      description: "Saturation mutagenesis analysis code underlying the CSRP3/LIM-domain virtual mutagenesis study."
-      url: "https://github.com/chauhan7892/Saturation_Mutagenesis"
+      description: "Saturation mutagenesis analysis behind the CSRP3 LIM-domain study (Sci Rep 2022)."
+      url: "https://github.com/chauhan2987/Saturation_Mutagenesis"
     - meta: "Shell · Nextflow"
       name: "SM_Nextflow"
-      description: "Nextflow implementation of the Saturation_Mutagenesis workflow for reproducible runs."
-      url: "https://github.com/chauhan7892/SM_Nextflow"
-    - meta: "Python"
-      name: "CSRP3_mutational"
-      description: "Mutational analysis code for the CSRP3 LIM-domain cardiomyopathy work."
-      url: "https://github.com/chauhan7892/CSRP3_mutational"
+      description: "Nextflow version of the saturation mutagenesis workflow for reproducible runs."
+      url: "https://github.com/chauhan2987/SM_Nextflow"
     - meta: "Python"
       name: "CardiacDiseasome"
       description: "Network analysis code for the cardiomyopathy diseasome study (Sci Rep 2022)."
-      url: "https://github.com/chauhan7892/CardiacDiseasome"
+      url: "https://github.com/chauhan2987/CardiacDiseasome"
+    - meta: "Python"
+      name: "CSRP3_mutational"
+      description: "Mutational analysis code for the CSRP3 cardiomyopathy work."
+      url: "https://github.com/chauhan2987/CSRP3_mutational"
     - meta: "Python"
       name: "Cardiac_Mutant"
-      description: "Supporting code for cardiomyopathy mutation modelling."
-      url: "https://github.com/chauhan7892/Cardiac_Mutant"
-    - meta: "Python · NCBS"
-      name: "Domain_Swapping"
-      description: "Analysis code from early graduate work on protein domain swapping (Inbix'17 poster)."
-      url: "https://github.com/chauhan7892/Domain_Swapping"
+      description: "Supporting code for modelling cardiomyopathy mutations."
+      url: "https://github.com/chauhan2987/Cardiac_Mutant"
 
 # ---- Presentations -------------------------------------------------------
 presentations:
   international:
-    - when: "Sep 2022 · Sitges, Barcelona, Spain"
+    - when: "Apr 2026 · Philadelphia, USA"
+      title: "Germline whole exome sequencing implicates homologous recombination repair pathway genes as risk factors in SMARCB1-deficient renal medullary phenotypes without sickle hemoglobinopathies"
+      venue: "Poster (presenter), AACR Annual Meeting 2026 · AACR Scholar-in-Training Award"
+    - when: "Sep 2022 · Sitges, Spain"
       title: "Integrative network analysis interweaves the missing link in cardiomyopathy disease"
-      venue: "Poster presentation — 21st European Conference on Computational Biology (ECCB)"
+      venue: "Poster (presenter), 21st European Conference on Computational Biology (ECCB) · SERB travel grant"
   national:
     - when: "Aug 2023 · Pune, India"
-      title: "LIM domain-wide comprehensive virtual mutagenesis in cardiomyopathy causing CSRP3 protein"
-      venue: "Poster (presenter) — Macromolecular Assemblies: Structure, Function, and Evolution, IISER Pune"
+      title: "LIM domain-wide comprehensive virtual mutagenesis in cardiomyopathy-causing CSRP3 protein"
+      venue: "Poster (presenter), Macromolecular Assemblies: Structure, Function, and Evolution, IISER Pune"
     - when: "Nov 2017 · Jaipur, India"
       title: "Domain swapping in proteins"
-      venue: "Poster (presenter) — Inbix'17: Indian Conference on Bioinformatics, Birla Institute of Scientific Research"
+      venue: "Poster (presenter), InBix'17: Indian Conference on Bioinformatics, Birla Institute of Scientific Research"
   local:
     - when: "Jul 2024 · MD Anderson Cancer Center"
       title: "Introduction to Linux and bash scripting"
-      venue: "Invited talk/seminar — Biostatistics and Bioinformatics Cafe"
-    - when: "Jan 2022 · NCBS-TIFR, Bengaluru, India"
+      venue: "Invited talk, Biostatistics and Bioinformatics Cafe"
+    - when: "Jan 2022 · NCBS-TIFR, Bengaluru"
       title: "LIM domain-wide comprehensive virtual mutagenesis provides structural rationale for cardiomyopathy mutations in CSRP3"
-      venue: 'Poster presentation — Annual Talks "Facets in Biology"'
-    - when: "Jan 2020 · NCBS-TIFR, Bengaluru, India"
+      venue: 'Poster, Annual Talks "Facets in Biology"'
+    - when: "Jan 2020 · NCBS-TIFR, Bengaluru"
       title: "Modelling and molecular dynamics of CSRP3 protein"
-      venue: 'Poster presentation — Annual Talks "Circle of Life"'
+      venue: 'Poster, Annual Talks "Circle of Life"'
 
 # ---- Honors / committee / societies / licenses ---------------------------
 honors:
-  - when: "Sep 2022"
+  - when: "2026"
+    title: "AACR Scholar-in-Training Award"
+    org: "American Association for Cancer Research and the Chromophobe and Oncocytic Tumor Alliance, AACR Annual Meeting 2026"
+  - when: "2024 – 2025"
+    title: "IDSO Fellowship in Data Science"
+    org: "Institute for Data Science in Oncology, UT MD Anderson Cancer Center"
+  - when: "2022"
     title: "SERB International Travel Grant"
-    org: "Science and Engineering Research Board (SERB), DST, Govt. of India — to attend ECCB 2022"
-  - when: "Dec 2018 – present"
-    title: "Joint CSIR-UGC NET & Junior Research Fellowship"
-    org: "Council of Scientific & Industrial Research / University Grants Commission, India"
-  - when: "Jul 2016 – present"
+    org: "Science and Engineering Research Board, DST, Government of India, to present at ECCB 2022"
+  - when: "2018"
+    title: "CSIR-UGC NET with Junior Research Fellowship"
+    org: "Council of Scientific & Industrial Research and University Grants Commission, India"
+  - when: "2016"
     title: "Bioinformatics National Certification (BINC)"
     org: "Department of Biotechnology, Government of India"
-  - when: "Jun – Jul 2014"
-    title: "Summer Research Fellowship (SRFP)"
-    org: "Indian Academy of Sciences, Indian National Science Academy, and National Academy of Sciences, India"
+  - when: "2014"
+    title: "Summer Research Fellowship"
+    org: "Indian Academy of Sciences, Indian National Science Academy and National Academy of Sciences, India"
 
 committee_service:
-  - date_range: "Sep 2025 – present"
-    title: "Career Advancement Subcommittee Chair"
-    description: "Postdoctoral Association Executive Committee, Professional Development Team, UT MD Anderson Cancer Center."
+  - date_range: "Sep 2025 – Aug 2026"
+    title: "Chair, Career Advancement Subcommittee"
+    description: "Postdoctoral Association Executive Committee, UT MD Anderson Cancer Center."
+  - date_range: "Aug 2024"
+    title: "Poster judge"
+    description: "Catalyst program poster session, UT MD Anderson Cancer Center."
   - date_range: "Dec 2021 – Nov 2022"
-    title: "Housing Committee — Student Member"
-    description: "Designated Institutional Committee, NCBS-TIFR, Bengaluru, India."
-  - date_range: "Dec 2021 – Nov 2022"
-    title: "Catering Committee — Student Member"
-    description: "Designated Institutional Committee, NCBS-TIFR, Bengaluru, India."
+    title: "Student member, Housing and Catering Committees"
+    description: "Designated institutional committees, NCBS-TIFR, Bengaluru."
 
 societies_and_review:
-  - "National Postdoctoral Association (NPDA) — Mar 2024 – present"
-  - "International Society for Computational Biology (ISCB) — Jun 2022 – Jun 2023"
-  - "Reviewer, Frontiers in Pediatrics — May 2025 – present"
-  - "Judge, Catalyst program poster session, MD Anderson — Aug 2024"
+  - "American Association for Cancer Research, Associate Member (2025 – present)"
+  - "National Postdoctoral Association (2024 – present)"
+  - "International Society for Computational Biology (2022 – 2023)"
+  - "Reviewer, International Journal of Genomics"
+  - "Reviewer, Frontiers in Cardiovascular Medicine"
+  - "Reviewer, Frontiers in Pediatrics"
+  - "Reviewer, Frontiers in Veterinary Science"
+  - "Reviewer, Journal of Cardiothoracic Surgery"
 
 licenses:
-  - "Trainee Leadership Certificate Program — Leadership Institute (2024)"
-  - "LEAD Productivity for Trainees — Leadership Institute (2024)"
-  - "Universal Skills for LEADing Self and Above — High Reliability — Leadership Institute (2024)"
-  - "DevelopME in Professionalism (FY24) — Leadership Institute (2024)"
+  - "Trainee Leadership Certificate Program, MD Anderson Leadership Institute (2024)"
+  - "LEAD Productivity for Trainees, MD Anderson Leadership Institute (2024)"
+  - "Universal Skills for LEADing Self and Above: High Reliability (2024)"
+  - "DevelopME in Professionalism (2024)"
 
-# ---- Beyond the research (placeholder — make this your own) -------------
+# ---- Beyond the research ---------------------------------------------
+# This section is switched off in _data/settings.yml. To turn it on, set
+# enabled: true there and replace the empty lists below with your own
+# real interests. Nothing here is shown while the section is disabled.
 beyond:
-  intro_html: "Research is a long game, and the rest of life is what makes it sustainable."
-  placeholder_note: "(Placeholder section — swap in your own real interests, results, and photos below.)"
+  intro_html: ""
   running:
-    intro_html: "Long-distance running keeps the analytical mind quiet. Selected finishes:"
-    items:
-      - meta: "2022"
-        title: "TCS Bengaluru 10K"
-        description: "3:42:11 — first Boston qualifier."
-      - meta: "2022"
-        title: "Sriram Bengaluru Half Marathon"
-        description: "3:48:05"
-      - meta: "2021"
-        title: "Freedom Run 5K"
-        description: "00:18:20"
+    intro_html: ""
+    items: []
   painting:
-    intro_html: "Watercolour landscapes — a deliberately analogue counterweight to screen time."
-    items:
-      - meta: "2025 · Watercolour series"
-        title: "Coastline studies"
-        description: "Plein-air watercolour series, Pacific coast."
-      - meta: "2024 · Acrylic on canvas"
-        title: "Mountain light"
-        description: "Golden-hour studies from field sketches."
-  gallery:
-    - icon: "🏃"
-      label: "Marathon finish photos"
-    - icon: "🎨"
-      label: "Paintings"
-    - icon: "🌊"
-      label: "Open-water swims"
-  other_interests:
-    - "Open-water swimming"
-    - "Chess (online rapid)"
-    - "Science communication & blogging"
-    - "Hiking & trail running"
+    intro_html: ""
+    items: []
+  gallery: []
+  other_interests: []
 
 # ---- Contact / footer ----------------------------------------------------
 contact_lede_html: >
-  Open to research collaborations, mentorship conversations, and questions
-  about kidney/prostate cancer genomics and bioinformatics.
+  I'm always glad to hear from people working on rare cancers, cancer
+  genomics or cardio-oncology, and from students interested in
+  computational biology. I'm also exploring faculty positions in India.
 
 footer:
-  copyright_html: "Pankaj Kumar Chauhan, PhD · UT MD Anderson Cancer Center"
-  note: "Built with Jekyll, hosted free on GitHub Pages. Content lives in _data/profile.yml and _data/publications.yml. Site structure/theme controlled by _data/settings.yml."
+  copyright_html: "Pankaj Kumar Chauhan, PhD"
+  note: "Built with Jekyll and hosted on GitHub Pages."

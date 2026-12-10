@@ -6,7 +6,7 @@
     <p class="card-meta">{{ r.meta }}</p>
     <h3>{{ r.name }}</h3>
     <p>{{ r.description }}</p>
-    <a class="card-link" href="{{ r.url }}">View on GitHub →</a>
+    <a class="card-link" href="{{ r.url }}">{{ r.link_label | default: "View on GitHub →" }}</a>
   </li>
   {% endfor %}
 </ul>
